@@ -144,9 +144,9 @@ document.addEventListener('click',e=>{
    if(a=='logro'){const x=L().vision.find(x=>x.id==id);x.ok=!x.ok}
    if(a=='paso'){const [m,i]=id.split('|'),p=L().metas.find(x=>x.id==m).pasos[i];p.ok=b.checked}
    if(a=='addpaso'){const t=$('#s-'+id).value.trim();if(!t)return;const x=L().metas.find(x=>x.id==id);(x.pasos||(x.pasos=[])).push({t})}
-   if(a=='gota'){const d=dd();d.ml=ML(d)==+id?id-250:+id}
-   else if(a=='ml'){const d=dd();d.ml=ML(d)+Math.max(0,+$('#mlx').value||0)}
-   else if(a=='cero')dd().ml=0;
+   if(a=='gota'){k=mk();const d=dd();d.ml=ML(d)==+id?id-250:+id}
+   else if(a=='ml'){k=mk();const d=dd();d.ml=ML(d)+Math.max(0,+$('#mlx').value||0)}
+   else if(a=='cero'){k=mk();dd().ml=0}
    else if(a=='libre'){const f=$('#vf').value,h=$('#vh').value||f;if(!f.startsWith('2027')||!h.startsWith('2027')||h<f)return;const t=$('#vt').value,e=$('#vs').value,fest=['01-01','03-29','05-01','05-06','05-08','05-17','07-14','08-15','11-01','11-11','12-25'];
     for(const g=fecha(f);iso(g)<=h;g.setDate(g.getDate()+1)){dia=iso(g);const m=mes();if(id=='quitar')delete m.vac[dia];else if(g.getDay()%6&&!fest.includes(dia.slice(5))){m.vac[dia]=e;(m.tipo||(m.tipo={}))[dia]=t}else continue;save(mk())}
     dia=f;k=mk();mes()}
